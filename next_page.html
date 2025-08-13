@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanvardhan</title>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #e0f7fa;
+    }
+    header {
+      background-color: #004d40;
+      color: #ffffff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .tagline {
+      font-size: 16px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: bold;
+    }
+    .highlighted {
+      background-color: #00796b;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+    .homepage, .status-page {
+      display: none;
+    }
+    .visible {
+      display: block;
+    }
+    .metrics {
+      background: linear-gradient(to bottom right, #004d40, #00796b);
+      color: #ffffff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .metrics h2 {
+      margin: 0;
+      font-size: 30px;
+    }
+    .metrics .metric {
+      margin: 25px 0;
+      font-size: 22px;
+    }
+    .dropdowns {
+      margin: 20px;
+      text-align: center;
+    }
+    .dropdowns select {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+    .status-box {
+      display: none;
+      margin: 20px;
+      padding: 20px;
+      border: 1px solid #004d40;
+      background-color: #ffffff;
+      color: #004d40;
+      text-align: center;
+      font-size: 18px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    .status-table {
+      width: 80%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      display: none;
+    }
+    .status-table th, .status-table td {
+      border: 1px solid #004d40;
+      padding: 10px;
+      text-align: center;
+    }
+    .status-table th {
+      background-color: #004d40;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Sanvardhan</div>
+    <div class="tagline">Revolutionizing Waste, Restoring Nature</div>
+    <nav>
+      <ul>
+        <li><a id="home-link" href="#" onclick="showPage('homepage')">Home</a></li>
+        <li><a id="ebot-status-link" href="#" onclick="showPage('status-page')">EBot Status</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div id="homepage" class="homepage visible">
+    <section class="metrics">
+      <h2>Welcome to Sanvardhan</h2>
+      <p>We are dedicated to revolutionizing waste management and restoring nature. Join us in making a positive impact on the environment!</p>
+      <h2>Impact Metrics</h2>
+      <div id="co2" class="metric">Loading</div>
+      <div id="ebots" class="metric">Loading</div>
+      <div id="projects" class="metric">Loading</div>
+    </section>
+  </div>
+  <div id="status-page" class="status-page">
+    <div class="dropdowns">
+      <select id="state" onchange="updateCities()">
+        <option value="">Select State</option>
+        <option value="Punjab">Punjab</option>
+        <option value="Haryana">Haryana</option>
+        <option value="Maharashtra">Maharashtra</option>
+      </select>
+      <select id="city" onchange="showStatus()">
+        <option value="">Select City</option>
+      </select>
+    </div>
+    <div id="status-box" class="status-box"></div>
+    <table id="status-table" class="status-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    function updateMetrics() {
+      const co2Tons = (5.7 + Math.random()).toFixed(2);
+      const ebots = 68 + Math.floor(Math.random() * 10);
+      const projects = 13 + Math.floor(Math.random() * 5);
+
+      document.getElementById('co2').textContent = `${co2Tons} CO2 Tons Prevented`;
+      document.getElementById('ebots').textContent = `${ebots} EBots Setup`;
+      document.getElementById('projects').textContent = `${projects} Active Projects`;
+    }
+
+    setInterval(updateMetrics, 5000);
+    updateMetrics();
+
+    function updateCities() {
+      const state = document.getElementById('state').value;
+      const citySelect = document.getElementById('city');
+      citySelect.innerHTML = '<option value="">Select City</option>';
+
+      const cities = {
+        'Punjab': ['Amritsar', 'Ludhiana', 'Patiala', 'Jalandhar', 'Bathinda', 'Pathankot', 'Mohali', 'Gurdaspur', 'Phagwara', 'Hoshiarpur'],
+        'Haryana': ['Gurugram', 'Faridabad', 'Panipat', 'Ambala', 'Yamunanagar', 'Hisar', 'Karnal', 'Rohtak', 'Sonipat', 'Panchkula'],
+        'Maharashtra': ['Mumbai', 'Pune', 'Nagpur', 'Nashik', 'Thane', 'Aurangabad', 'Solapur', 'Bhiwandi', 'Amravati', 'Nanded']
+      };
+      if (state) {
+        cities[state].forEach(city => {
+          const option = document.createElement('option');
+          option.value = city;
+          option.textContent = city;
+          citySelect.appendChild(option);
+        });
+      }
+      document.getElementById('status-box').style.display = 'none';
+      document.getElementById('status-table').style.display = 'none';
+    }
+    function showStatus() {
+      const state = document.getElementById('state').value;
+      const city = document.getElementById('city').value;
+      const statusBox = document.getElementById('status-box');
+      const statusTable = document.getElementById('status-table');
+      const tbody = statusTable.querySelector('tbody');
+
+      if (state && city) {
+        const location = city + ", " + state;
+        const botName = generateRandomIndianName() + "Bot";
+        statusBox.textContent = `${botName} in ${city} is currently working.`;
+        statusBox.style.display = 'block';
+
+        tbody.innerHTML = '';
+
+        const dates = generateSequentialDates(4);
+        const statuses = [
+          'Engulfed lot of plastic',
+          `Detected ${generateRandomPlasticItem()}`,
+          'Enzyme dropped',
+          'Inner layer digesting'
+        ];
+
+        for (let i = 0; i < dates.length; i++) {
+          const row = document.createElement('tr');
+          const dateCell = document.createElement('td');
+          const statusCell = document.createElement('td');
+
+          dateCell.textContent = dates[i];
+          statusCell.textContent = statuses[i];
+
+          row.appendChild(dateCell);
+          row.appendChild(statusCell);
+          tbody.appendChild(row);
+        }
+
+        statusTable.style.display = 'table';
+      }else{
+        statusBox.style.display = 'none';
+        statusTable.style.display = 'none';
+      }
+    }
+
+    function generateSequentialDates(count){
+      const dates = [];
+      let currentDate = new Date();
+
+      for (let i = 0; i < count; i++){
+        currentDate.setDate(currentDate.getDate()+1);
+        dates.push(currentDate.toLocaleDateString());
+      }
+
+      return dates;
+    }
+
+    function generateRandomPlasticItem() {
+            const items = ['bottle', 'bag', 'container', 'straw', 'wrapper'];
+      return items[Math.floor(Math.random() * items.length)];
+    }
+
+    function generateRandomIndianName() {
+      const names = ['Aarav', 'Vivaan', 'Aditya', 'Vihaan', 'Arjun', 'Sai', 'Krishna', 'Ishaan', 'Shaurya', 'Atharva'];
+      return names[Math.floor(Math.random() * names.length)];
+    }
+
+    function showPage(pageId) {
+      const pages = document.querySelectorAll('.homepage, .status-page');
+      pages.forEach(page => page.classList.remove('visible'));
+
+      const pageToShow = document.getElementById(pageId);
+      if (pageToShow) {
+        pageToShow.classList.add('visible');
+      }
+
+      const homeLink = document.getElementById('home-link');
+      const ebotStatusLink = document.getElementById('ebot-status-link');
+      
+      if (pageId === 'homepage') {
+        homeLink.classList.add('highlighted');
+        ebotStatusLink.classList.remove('highlighted');
+      } else if (pageId === 'status-page') {
+        homeLink.classList.remove('highlighted');
+        ebotStatusLink.classList.add('highlighted');
+      } else {
+        homeLink.classList.remove('highlighted');
+        ebotStatusLink.classList.remove('highlighted');
+      }
+    }
+    showPage('homepage');
+  </script>
+</body>
+</html>
+ 
